@@ -1,0 +1,27 @@
+<!-- 2.	Add the name to the output too. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Exrercise2</title>
+</head>
+<body>
+  <h3 id="greeting"></h3>
+  <script>
+    function doGreeting(personName = 'Dear') {
+    let date = new Date();
+    let hours = date.getHours();
+    let heading = document.querySelector('#greeting');
+    if (hours >5 && hours < 12){
+      heading.innerText = `Good Morning ${personName}`;
+    }
+    else if (hours >12 && hours < 18) {
+      heading.innerText = `Good afternoon ${personName}`;
+    }
+    else {
+      heading.innerText = `Good Night ${personName}`;
+    }
+  }
+  doGreeting('Abhay')
+  </script>
+</body>
+</html>

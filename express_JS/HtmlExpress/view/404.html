@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="container">
+        <div class="error-code">404</div>
+        <h1 class="error-title">Oops! Page Not Found</h1>
+        <p class="error-message">
+            Looks like you've ventured into uncharted space. The page you're looking for doesn't exist or has been moved to another galaxy.
+        </p>
+        <a href="/" class="btn-home">Take Me Home</a>
+    </div>
+
+    <script>
+        // Generate random stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Add floating astronaut emoji
+        const astronaut = document.createElement('div');
+        astronaut.className = 'astronaut';
+        astronaut.innerHTML = '🚀';
+        astronaut.style.fontSize = '60px';
+        astronaut.style.left = '20%';
+        astronaut.style.top = '30%';
+        document.body.appendChild(astronaut);
+
+        // Add planets
+        const planets = ['🪐', '🌍', '🌙'];
+        planets.forEach((emoji, index) => {
+            const planet = document.createElement('div');
+            planet.className = 'planet';
+            planet.innerHTML = emoji;
+            planet.style.fontSize = '40px';
+            planet.style.left = '50%';
+            planet.style.top = '50%';
+            planet.style.animationDuration = (15 + index * 5) + 's';
+            planet.style.animationDelay = index + 's';
+            document.body.appendChild(planet);
+        });
+    </script>
+</body>
+</html>

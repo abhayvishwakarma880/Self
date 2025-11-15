@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>setInterval</title>
+</head>
+<body>
+  <h1>setInterval</h1>
+  <script>
+    let alarm = function() {
+        console.log(`Subah ho gyi uth jaooo. ${new Date()}`);
+      }
+      console.log('Alarm set')
+      // let timerId = setTimeout(alarm, 1000);
+      // console.log('Alarm set with timerId : ' + timerId);
+
+      let intervalid = setInterval(alarm, 1000);
+      setTimeout(() => clearInterval(intervalid), 5000);
+  </script>
+</body>
+</html>

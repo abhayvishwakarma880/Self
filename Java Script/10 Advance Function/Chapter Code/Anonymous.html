@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Advance Function</title>
+</head>
+<body>
+  <h1>Anonymous function</h1>
+  <script>
+    let sum = function(num1, num2){
+      return num1 + num2;
+    };
+    // let newSum=sum;
+    // console.log(sum(2,6));
+    // console.log(newSum(5,6));
+
+    // (4 +5) +7
+    let sumThreeNumbers = function (num1,num2,num3, sumTwoNumbers){
+      let sum1 = sumTwoNumbers(num1 , num2);
+      return sumTwoNumbers(sum1, num3);
+    }
+    console.log(sumThreeNumbers(4,5,6, sum));
+    console.log(sumThreeNumbers);
+    console.log(typeof sumThreeNumbers);
+  </script>
+</body>
+</html>

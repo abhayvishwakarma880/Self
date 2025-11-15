@@ -1,0 +1,68 @@
+<!-- 3 . 2.	The click count should also survive browser refresh. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Exrercise3ka2</title>
+</head>
+<style>
+  #my-button{
+    height: 50px;
+    width: 50px;
+    font-size: 30px;
+    border: none;
+    border-radius: 15px;
+  }
+  .js-odd{
+    background-color: chocolate;
+  }
+  .js-even{
+    background-color: rgb(0, 255, 0);
+  }
+</style>
+<body>
+  <h3 id="greeting"></h3>
+  <button id="my-button" onclick="buttonPressed();"></button>
+  <script>
+    let numberOfTimesClicked = localStorage.getItem('numberOfTimesClicked') || 0;
+    
+    function buttonPressed(){      
+      numberOfTimesClicked++;
+      localStorage.setItem('numberOfTimesClicked', numberOfTimesClicked);
+      updateButton();
+    }
+
+    function updateButton(){
+      let button = document.querySelector('#my-button');
+      if(numberOfTimesClicked %2 ===0 ){
+        button.classList.remove('js-odd')
+        button.classList.add('js-even')
+      }
+      else{
+        button.classList.remove('js-even')
+        button.classList.add('js-odd')
+
+      }
+
+      button.innerText = numberOfTimesClicked;
+
+    }
+    updateButton();
+
+    function doGreeting(personName = 'Dear') {
+    let date = new Date();
+    let hours = date.getHours();
+    let heading = document.querySelector('#greeting');
+    if (hours >5 && hours < 12){
+      heading.innerText = `Good Morning ${personName}`;
+    }
+    else if (hours >12 && hours < 18) {
+      heading.innerText = `Good afternoon ${personName}`;
+    }
+    else {
+      heading.innerText = `Good Night ${personName}`;
+    }
+  }
+  doGreeting('Abhay')
+  </script>
+</body>
+</html>

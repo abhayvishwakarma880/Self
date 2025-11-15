@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>AJAX</h1>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore modi a sed eaque velit pariatur, quae dicta veniam, corporis suscipit mollitia nesciunt quas voluptatum eligendi! Distinctio possimus harum fuga voluptas. Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ut nostrum dolorum harum repudiandae illo quia minus voluptate repellat odit nisi doloremque, laboriosam officia recusandae aliquam commodi, soluta vel deserunt atque?</p>
+
+  <h1 id="data"></h1>
+  <button onclick="demo()">Request</button>
+
+  <h1>AJAX</h1>
+  <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Labore modi a sed eaque velit pariatur, quae dicta veniam, corporis suscipit mollitia nesciunt quas voluptatum eligendi! Distinctio possimus harum fuga voluptas. Lorem ipsum dolor, sit amet consectetur adipisicing elit. Ut nostrum dolorum harum repudiandae illo quia minus voluptate repellat odit nisi doloremque, laboriosam officia recusandae aliquam commodi, soluta vel deserunt atque?</p>
+
+
+  <script>
+    function demo(){
+      var request =new XMLHttpRequest();
+      request.open("POST","data.txt",true);
+      request.send();
+
+      request.onreadystatechange =function(){
+        console.log(request.readyState);
+      }
+    }
+  </script>
+
+</body>
+</html>

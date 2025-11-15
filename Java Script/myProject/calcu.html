@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="calc.css">
+  <style>
+    *{
+  margin: 0px;
+  padding: 0px;
+}
+
+.box{
+  margin-top: 30px;
+  height: 500px;
+  width: 380px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 2px 3px 3px gray;
+  background: pink;
+}
+#display{
+  height: 50px;
+  width: 90%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 2px 3px 3px gray;
+  font-size: 40px;
+}
+.button{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.mybtn{
+  height: 70px;
+  width: 70px;
+  margin: 6px;
+  border: none;
+  background-color: white;
+  box-shadow: 1px 1px 1px gray;
+  font-weight: bolder;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.mybtn:hover{
+  box-shadow: 1px 1px 1px rgb(157, 80, 80);
+  background-color: palegreen;
+  color: red;
+  
+}
+  </style>
+</head>
+<body>
+  <center>
+    <div class="box">
+      <marquee behavior="alternate" direction="">
+        <div class="name">
+          <h1 style="font-family: tahoma; color: red;text-shadow: 2px 2px 2px black;">MAKE BY ABHAY</h1>
+        </div>
+      </marquee>
+      <input type="text" id="display"><br>
+      <div class="button">
+
+        <button class="mybtn" onclick="currentDisplay = ''; document.querySelector('#display').value=currentDisplay;">C</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '1'; document.querySelector('#display').value=currentDisplay;">1</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '2'; document.querySelector('#display').value=currentDisplay;">2</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '3'; document.querySelector('#display').value=currentDisplay;">3</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '+'; document.querySelector('#display').value=currentDisplay;">+</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '4'; document.querySelector('#display').value=currentDisplay;">4</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '5'; document.querySelector('#display').value=currentDisplay;">5</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '6'; document.querySelector('#display').value=currentDisplay;">6</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '-'; document.querySelector('#display').value=currentDisplay;">-</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '7'; document.querySelector('#display').value=currentDisplay;">7</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '8'; document.querySelector('#display').value=currentDisplay;">8</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '9'; document.querySelector('#display').value=currentDisplay;">9</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '*'; document.querySelector('#display').value=currentDisplay;">*</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '/'; document.querySelector('#display').value=currentDisplay;">/</button>
+
+        <button class="mybtn" onclick="currentDisplay = currentDisplay + '0'; document.querySelector('#display').value=currentDisplay;">0</button>
+
+        <button class="mybtn" onclick="
+      currentDisplay = eval(currentDisplay); document.querySelector('#display').value = currentDisplay;  ">=</button>
+
+      </div>
+    </div>
+  </center>
+
+  <script>
+
+    let currentDisplay = '';
+    document.querySelector('#dislplay').value=currentDisplay;
+  </script>
+</body>
+</html>

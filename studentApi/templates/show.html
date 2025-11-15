@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login DigiCoders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 1200px;
+            padding: 30px;
+            transform: scale(0.95);
+            opacity: 0;
+            animation: scaleIn 0.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+            animation: slideLine 3s infinite linear;
+        } */
+        
+        h1 {
+            color: #1a2a6c;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 800;
+            font-size: 32px;
+            position: relative;
+            padding-bottom: 10px;
+            opacity: 0;
+            animation: fadeInDown 0.8s 0.3s forwards;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a2a6c, #b21f1f, #fdbb2d);
+            border-radius: 4px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 16px;
+            opacity: 0;
+            animation: fadeIn 0.8s 0.5s forwards;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s 0.7s forwards;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th, td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e6e6e6;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #1a2a6c, #2c3e99);
+            color: white;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        th:hover {
+            background: linear-gradient(135deg, #2c3e99, #3d52cc);
+        }
+        
+        th i {
+            margin-left: 8px;
+            font-size: 14px;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInRow 0.5s forwards;
+        }
+        
+        tr:hover {
+            background-color: #f0f7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .btn-edit {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-delete {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-view {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn i {
+            margin-right: 5px;
+        }
+        
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+            opacity: 0;
+            animation: fadeIn 0.8s 1s forwards;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            opacity: 0;
+            animation: fadeIn 0.8s 1.2s forwards;
+        }
+        
+        .pagination button {
+            margin: 0 5px;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #1a2a6c, #2c3e99);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .pagination button:hover {
+            background: linear-gradient(135deg, #2c3e99, #3d52cc);
+            transform: translateY(-2px);
+        }
+        
+        .pagination button.active {
+            background: linear-gradient(135deg, #b21f1f, #fdbb2d);
+        }
+        
+        .floating-items {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        .floating-item {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, rgba(26, 42, 108, 0.1) 0%, rgba(178, 31, 31, 0.1) 50%, rgba(253, 187, 45, 0.1) 100%);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        .floating-item:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .floating-item:nth-child(2) {
+            top: 70%;
+            left: 80%;
+            animation-delay: -2s;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .floating-item:nth-child(3) {
+            top: 40%;
+            left: 90%;
+            animation-delay: -5s;
+            width: 35px;
+            height: 35px;
+        }
+        
+        .floating-item:nth-child(4) {
+            top: 80%;
+            left: 10%;
+            animation-delay: -7s;
+            width: 25px;
+            height: 25px;
+        }
+        
+        /* Animations */
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.95);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInRow {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideLine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+            }
+        }
+        
+        /* Row animation delays */
+        /* data  */
+          tr:nth-child(1) { animation-delay: 0.8s; }
+          tr:nth-child(2) { animation-delay: 0.9s; }
+          tr:nth-child(3) { animation-delay: 1.0s; }
+          tr:nth-child(4) { animation-delay: 1.1s; }
+          tr:nth-child(5) { animation-delay: 1.2s; }
+          tr:nth-child(6) { animation-delay: 1.3s; }
+          tr:nth-child(7) { animation-delay: 1.4s; }
+          tr:nth-child(8) { animation-delay: 1.5s; }
+          tr:nth-child(9) { animation-delay: 1.6s; }
+          tr:nth-child(10) { animation-delay: 1.7s; }
+          tr:nth-child(12) { animation-delay: 1.8s; }
+          tr:nth-child(13) { animation-delay: 1.9s; }
+          tr:nth-child(14) { animation-delay: 2.0s; }
+          tr:nth-child(15) { animation-delay: 2.1s; }
+          tr:nth-child(16) { animation-delay: 2.2s; }
+          tr:nth-child(17) { animation-delay: 2.3s; }
+          tr:nth-child(18) { animation-delay: 2.4s; }
+          tr:nth-child(19) { animation-delay: 2.5s; }
+          tr:nth-child(20) { animation-delay: 2.7s; }
+          tr:nth-child(21) { animation-delay: 2.8s; }
+          tr:nth-child(22) { animation-delay: 2.9s; }
+          tr:nth-child(23) { animation-delay: 3.0s; }
+          tr:nth-child(24) { animation-delay: 3.1s; }
+        /* data  */
+        
+        @media (max-width: 768px) {
+            th, td {
+                padding: 12px 15px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .btn {
+                padding: 6px 8px;
+                font-size: 14px;
+            }
+            
+            .stat-card {
+                min-width: 150px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .container {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            th, td {
+                padding: 10px 12px;
+                font-size: 14px;
+            }
+            
+            .stat-card {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-items">
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+            <div class="floating-item"></div>
+        </div>
+        
+        <h1>Digi<span style="color: red;">{Coders}</span> Data Records</h1>
+        <p class="subtitle">View and manage all student information in one place</p>
+        
+        <!-- <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Total Students</div>
+                <div class="stat-value">247</div>
+                <div class="stat-change"><i class="fas fa-arrow-up"></i> 12% from last month</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Male Students</div>
+                <div class="stat-value">142</div>
+                <div class="stat-change">57.5% of total</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-label">Female Students</div>
+                <div class="stat-value">105</div>
+                <div class="stat-change">42.5% of total</div>
+            </div>
+        </div> -->
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID <i class="fas fa-sort"></i></th>
+                        <th>Name <i class="fas fa-sort"></i></th>
+                        <th>Roll Number <i class="fas fa-sort"></i></th>
+                        <th>City <i class="fas fa-sort"></i></th>
+                        <th>Department <i class="fas fa-sort"></i></th>
+                        <th>Technology <i class="fas fa-sort"></i></th>
+                        <!-- <th>Technology <i class="fas fa-sort"></i></th> -->
+                        <th>Gender <i class="fas fa-sort"></i></th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                  {% for x in stu %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ x.name }}</td>
+                        <td>{{ x.roll }}</td>
+                        <td>{{ x.city }}</td>
+                        <td>{{ x.department }}</td>
+                        <td>{{ x.technology }}</td>
+                        <!-- <td>MERN Stack</td> -->
+                        <td>{{ x.gender }}</td>
+                        <td class="action-buttons">
+                            <a class="btn btn-view" href="/showP/{{ x.id }}" style="text-decoration: none;color: #fff;"><i class="fas fa-eye"></i>Show</a>
+                            <!-- <button class="btn btn-view"><i class="fas fa-eye"></i> <a href="/showP/{{ x.id }}" style="text-decoration: none;color: #fff;">Show</a></button> -->
+                            <!-- <button class="btn btn-edit"><i class="fas fa-edit"></i> Edit</button> -->
+                            <a class="btn btn-edit" href="../edit/{{ x.id }}" style="text-decoration: none;color: #fff;"><i class="fa-solid fa-pen-to-square"></i>Edit</a>
+                             <a class="btn btn-delete" href="/delete/{{ x.id }}" style="text-decoration: none;color: #fff;"><i class="fa-solid fa-trash"></i>Delete</a>
+                            <!-- <button class="btn btn-delete"><i class="fas fa-trash"></i><a href="/delete/{{ x.id }}" style="text-decoration: none;color: #fff;">Delete</a></button> -->
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- <div class="pagination">
+            <button><i class="fas fa-chevron-left"></i></button>
+            <button class="active">1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>4</button>
+            <button><i class="fas fa-chevron-right"></i></button>
+        </div> -->
+    </div>
+
+    <!-- <script>
+        // Add hover effect to table rows
+        const tableRows = document.querySelectorAll('tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateY(-2px)';
+                row.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+            });
+            
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateY(0)';
+                row.style.boxShadow = 'none';
+            });
+        });
+        
+        // Add click effect to buttons
+        const buttons = document.querySelectorAll('.btn');
+        buttons.forEach(button => {
+            button.addEventListener('mousedown', () => {
+                button.style.transform = 'translateY(0)';
+            });
+            
+            button.addEventListener('mouseup', () => {
+                button.style.transform = 'translateY(-2px)';
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+        });
+        
+        // Simple sorting functionality for demonstration
+        const headers = document.querySelectorAll('th');
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                const index = Array.from(header.parentNode.children).indexOf(header);
+                const tbody = document.querySelector('tbody');
+                const rows = Array.from(tbody.querySelectorAll('tr'));
+                
+                rows.sort((a, b) => {
+                    const aValue = a.children[index].textContent;
+                    const bValue = b.children[index].textContent;
+                    
+                    return aValue.localeCompare(bValue);
+                });
+                
+                // Remove existing rows
+                while (tbody.firstChild) {
+                    tbody.removeChild(tbody.firstChild);
+                }
+                
+                // Add sorted rows
+                rows.forEach(row => {
+                    tbody.appendChild(row);
+                });
+            });
+        });
+    </script> -->
+</body>
+</html>

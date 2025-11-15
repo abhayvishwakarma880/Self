@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>DOM</title>
+</head>
+<body>
+  <div class="my-div">This is my div</div>
+  <script>
+    //Create Element
+    let button = document.createElement('button');
+    //append Child 
+    button.innerText = ('Click Me')
+    document.querySelector('.my-div').appendChild(button);
+    //remove child
+    document.querySelector('.my-div').removeChild(button);
+    //replace child
+  </script>
+</body>
+</html>

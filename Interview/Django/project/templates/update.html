@@ -1,0 +1,92 @@
+<html>
+  <head>
+    <title>Project</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: #f3f3f3;
+      }
+      .main {
+        margin: 5rem auto;
+        width: 30%;
+        /* height: 65vh; */
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+      }
+      .main h2 {
+        text-align: center;
+      }
+      form {
+        padding: 20px;
+      }
+      form div {
+        padding: 7px;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div class="main">
+      <h2>Update</h2>
+      {% for data in data %}
+      <form action="../updatecode/" method="post">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ data.id }}">
+        <div>
+          <label>Name</label>
+          <input type="text" name="name" placeholder="Name" value="{{ data.name }}" />
+        </div>
+        <div>
+          <label>email</label>
+          <input type="email" name="email" placeholder="Email" value="{{ data.email }}" />
+        </div>
+        <div>
+          <label>password</label>
+          <input type="password" name="password" placeholder="password" value="{{ data.passs }}" />
+        </div>
+        <div>
+          <label>Gender</label>
+          <input type="radio" name="gender" value="male" />Male
+          <input type="radio" name="gender" value="female" />Female
+        </div>
+        <div>
+          <label>Select Course</label>
+          <select name="course">
+            <option value="{{ data.course }}">{{ data.course }}</option>
+            <option value="cse">CSE</option>
+            <option value="bca">BCA</option>
+            <option value="mca">MCA</option>
+            <option value="bsc">BSC</option>
+          </select>
+        </div>
+        <div>
+          <label>Mobile</label>
+          <input type="tel" name="mob" placeholder="Mobile Number" value="{{ data.Mobile }}" />
+        </div>
+        <div>
+          <label>DOB</label>
+          <input type="date" name="dob" placeholder="DOB" value="{{ data.DOB }}" />
+        </div>
+        <div>
+          <label>Address</label>
+          <input type="text" name="adds" placeholder="Address" value="{{ data.address }}" />
+        </div>
+        <div>
+          <label>Pincode</label>
+          <input type="tel" name="pincode" placeholder="Pincode" value="{{ data.pincode }}" />
+        </div>
+        <div>
+          <button>Save</button>
+        </div>
+      </form>
+      {% endfor %}
+    </div>
+  </body>
+</html>

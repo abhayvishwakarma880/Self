@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  {% load static %}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Animated Info Card (Table)</title>
+  <style>
+    :root{
+      --bg: #0f1226;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.18);
+      --accent: #7c5cff;
+      --accent-2: #20d5ff;
+      --text: #e9ebff;
+      --muted: #b8bdf2;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 22px;
+    }
+
+    /* Page background with animated gradient orbs */
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(1200px 600px at 10% 0%, #12163a 0%, #0b0e22 50%, #050712 100%);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, "Apple Color Emoji", "Segoe UI Emoji";
+      overflow-x: hidden;
+    }
+
+    .bg-orb{
+      position: fixed; inset: -20vh auto auto -20vw; width: 65vw; height: 65vw;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, transparent 60%);
+      filter: blur(60px) saturate(120%);
+      opacity: .25;
+      animation: float 14s ease-in-out infinite;
+      z-index: 0;
+    }
+    .bg-orb.two{
+      inset: auto -20vw -30vh auto; width: 70vw; height: 70vw;
+      background: radial-gradient(circle at 70% 60%, var(--accent-2) 0%, transparent 60%);
+      animation-duration: 18s;
+      opacity: .18;
+    }
+    @keyframes float {
+      0%,100% { transform: translate3d(0,0,0) scale(1); }
+      50%      { transform: translate3d(0,-12px,0) scale(1.03); }
+    }
+
+    /* Card container */
+    .card {
+      position: relative;
+      width: min(680px, 92vw);
+      background: linear-gradient(180deg, rgba(255,255,255,0.10), rgba(255,255,255,0.06)) padding-box,
+                  linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.06)) border-box;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px) saturate(120%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      overflow: hidden;
+      z-index: 1;
+      transform-origin: 50% 80%;
+      animation: pop-in .9s cubic-bezier(.16,.84,.44,1) both;
+    }
+
+    @keyframes pop-in {
+      from { transform: perspective(900px) rotateX(8deg) translateY(20px) scale(.96); opacity: 0; }
+      to   { transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); opacity: 1; }
+    }
+
+    .card::before{
+      /* accent border glow */
+      content: ""; position: absolute; inset: -2px; border-radius: calc(var(--radius) + 2px);
+      padding: 2px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: .55; pointer-events: none;
+    }
+
+    .card-header {
+      display: flex; align-items: center; gap: 16px;
+      padding: 22px 26px 10px 26px;
+    }
+
+    .avatar {
+      width: 64px; height: 64px; border-radius: 16px;
+      /* background: linear-gradient(135deg, var(--accent), var(--accent-2)); */
+      background-image: url(/api/static/logo.jpg);
+      display: grid; place-items: center; font-weight: 800; font-size: 22px; color: #0b0f22;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 10px 25px rgba(0,0,0,.25);
+      transform: translateZ(0);
+    }
+
+    .title-wrap{ flex: 1; }
+    .title{ font-size: clamp(18px, 2.2vw, 22px); font-weight: 800; letter-spacing: .3px; }
+    .subtitle{ font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    /* Table styles */
+    .table-wrap{ padding: 8px 26px 22px 26px; }
+    table{ width: 100%; border-collapse: collapse; font-size: clamp(14px, 1.8vw, 16px); }
+    tbody tr{
+      background: rgba(255,255,255,0.05);
+      transition: transform .25s ease, background .25s ease;
+    }
+    tbody tr:hover{ transform: translateX(4px); background: rgba(255,255,255,0.08); }
+
+    th, td{
+      text-align: left; padding: 14px 14px; vertical-align: middle;
+      border-bottom: 1px dashed rgba(255,255,255,0.18);
+    }
+
+    th{
+      width: 34%; font-weight: 700; letter-spacing: .3px; color: var(--muted);
+    }
+    td{
+      font-weight: 650; color: var(--text);
+    }
+
+    /* CTA row */
+    .actions{
+      display: flex; justify-content: flex-end; gap: 10px; padding: 16px 26px 26px;
+    }
+    .btn{
+      appearance: none; border: none; border-radius: 14px; padding: 12px 16px; cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b0f22; font-weight: 800; letter-spacing: .3px;
+      box-shadow: 0 10px 18px rgba(0,0,0,.25);
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 26px rgba(0,0,0,.28); filter: brightness(1.05); }
+    .btn.secondary{
+      background: rgba(255,255,255,0.08); color: var(--text); font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .btn.secondary:hover{ background: rgba(255,255,255,0.12); }
+
+    /* Hover tilt effect */
+    .tilt{ transition: transform .2s ease; will-change: transform; }
+
+    /* Responsive tweaks */
+    @media (max-width: 420px){
+      .card { border-radius: 16px; }
+      .avatar { width: 56px; height: 56px; border-radius: 14px; font-size: 20px; }
+      th, td { padding: 12px 12px; }
+      .actions{ padding-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- <img src="/templates/logo.jpg" alt="he"> -->
+  <div class="bg-orb"></div>
+  <div class="bg-orb two"></div>
+
+  <!-- CARD -->
+   <!-- style="background-image: url(/api/static/logo.jpg);background-repeat: no-repeat;background-size: cover;" -->
+  <article class="card tilt" id="infoCard">
+    <header class="card-header">
+      <div class="avatar" id="avatar"></div>
+      <div class="title-wrap">
+        <div class="title" id="title">Abhay Vishwakarma</div>
+        <div class="subtitle" id="subtitle">Student • Digi{Coders}</div>
+      </div>
+    </header>
+
+    <section class="table-wrap">
+      <table>
+        {% for x in data %}
+        <tbody>
+          <tr>
+            <th>ID</th>
+            <td id="fld-id">{{ x.id }}</td>
+          </tr>
+          <tr>
+            <th>Name</th>
+            <td id="fld-name">{{ x.name }}</td>
+          </tr>
+          <tr>
+            <th>Roll</th>
+            <td id="fld-roll">{{ x.roll }}</td>
+          </tr>
+          <tr>
+            <th>City</th>
+            <td id="fld-city">{{ x.city }}</td>
+          </tr>
+          <tr>
+            <th>Department</th>
+            <td id="fld-dept">{{ x.department }}</td>
+          </tr>
+          <tr>
+            <th>Technology</th>
+            <td id="fld-tech">{{ x.technology }}</td>
+          </tr>
+          <tr>
+            <th>Gender</th>
+            <td id="fld-gender">{{ x.gender }}</td>
+          </tr>
+        </tbody>
+        {% endfor %}
+      </table>
+    </section>
+
+    <div class="actions">
+      <!-- <button class="btn secondary" id="randomize">Randomize</button> -->
+      <!-- <button class="btn" id="copyBtn">Copy as HTML</button> -->
+      <a class="btn" href="/show">Back</a>
+    </div>
+  </article>
+
+  <!-- <script>
+    // Simple interactive polish: 3D tilt on mouse move
+    (function(){
+      const el = document.getElementById('infoCard');
+      const max = 10; // deg
+      function tilt(e){
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `rotateX(${(-py*max).toFixed(2)}deg) rotateY(${(px*max).toFixed(2)}deg)`;
+      }
+      function reset(){ el.style.transform = ''; }
+      el.addEventListener('mousemove', tilt);
+      el.addEventListener('mouseleave', reset);
+    })();
+
+    // Copy current card HTML to clipboard for quick reuse
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const node = document.querySelector('.card');
+      const html = node.outerHTML; // minimal export
+      try{
+        await navigator.clipboard.writeText(html);
+        flash('Copied card HTML to clipboard!');
+      }catch(err){
+        flash('Copy failed — your browser blocked it.');
+      }
+    });
+
+    // Randomize demo button (fills fields to showcase the component)
+    const samples = [
+      {id: 215, name: 'Aarav Singh', roll: 'CS-24-015', city: 'Delhi', dept: 'CSE', tech: 'Django, REST, PostgreSQL', gender: 'Male', role: 'Backend Engineer'},
+      {id: 438, name: 'Ananya Gupta', roll: 'IT-24-108', city: 'Pune', dept: 'IT', tech: 'React, Node, MongoDB', gender: 'Female', role: 'Frontend Developer'},
+      {id: 987, name: 'Rahul Verma', roll: 'AI-24-042', city: 'Bengaluru', dept: 'AI & DS', tech: 'Python, TensorFlow, FastAPI', gender: 'Male', role: 'ML Engineer'},
+      {id: 552, name: 'Sara Khan', roll: 'SE-23-221', city: 'Lucknow', dept: 'Software Engg.', tech: 'Flutter, Firebase', gender: 'Female', role: 'Mobile Dev'}
+    ];
+
+    document.getElementById('randomize').addEventListener('click', () => {
+      const s = samples[Math.floor(Math.random()*samples.length)];
+      setField('fld-id', s.id);
+      setField('fld-name', s.name);
+      setField('fld-roll', s.roll);
+      setField('fld-city', s.city);
+      setField('fld-dept', s.dept);
+      setField('fld-tech', s.tech);
+      setField('fld-gender', s.gender);
+      setField('title', s.name);
+      setField('subtitle', s.role);
+      setAvatar(s.name);
+      pulse();
+    });
+
+    function setField(id, val){ document.getElementById(id).textContent = val; }
+
+    function setAvatar(name){
+      const initials = name.split(" ").map(w => w[0]).slice(0,2).join('').toUpperCase();
+      document.getElementById('avatar').textContent = initials;
+    }
+
+    // subtle pulse animation after update
+    function pulse(){
+      const card = document.querySelector('.card');
+      card.animate([
+        { transform: 'scale(1)' },
+        { transform: 'scale(1.02)' },
+        { transform: 'scale(1)' }
+      ], { duration: 420, easing: 'cubic-bezier(.16,.84,.44,1)' });
+    }
+
+    // Tiny toast utility
+    function flash(msg){
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.cssText = `position:fixed;left:50%;top:20px;transform:translateX(-50%);`+
+        `background:linear-gradient(135deg, var(--accent), var(--accent-2));`+
+        `color:#0b0f22;padding:10px 14px;border-radius:12px;font-weight:800;`+
+        `box-shadow:0 8px 18px rgba(0,0,0,.35);z-index:10`;
+      document.body.appendChild(t);
+      setTimeout(()=> t.remove(), 1400);
+    }
+  </script> -->
+</body>
+</html>

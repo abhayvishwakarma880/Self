@@ -1,0 +1,14 @@
+{
+  "name": "emailsend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "start app"
+  },
+  "author": "abhay",
+  "license": "ISC",
+  "dependencies": {
+    "nodemailer": "^7.0.10"
+  }
+}

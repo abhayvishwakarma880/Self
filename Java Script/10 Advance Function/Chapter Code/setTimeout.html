@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>setTimeout</title>
+</head>
+<body>
+  <h1>setTimeout</h1>
+  <script>
+    // let alarm = function() {
+    //   console.log('Subah ho gyi uth jaooo');
+    // }
+    // console.log('Alarm set')
+    // setTimeout(alarm, 2000);
+    
+    
+    
+    // console.log('Alarm set')
+    // setTimeout(function() {
+      //   console.log('Subah ho gyi uth jaooo');
+      // }, 2000);
+      let alarm = function() {
+        console.log('Subah ho gyi uth jaooo');
+      }
+      console.log('Alarm set')
+      let timerId = setTimeout(alarm, 1000);
+      console.log('Alarm set with timerId : ' + timerId);
+
+      clearTimeout(timerId);
+  </script>
+</body>
+</html>

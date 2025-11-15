@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>array methods</title>
+</head>
+<body>
+  <h1>Array filter Methods</h1>
+  <script>
+    let arr = [1,2,3,4,5,6,7,8,9];
+
+    //long method
+    let odds = arr.filter((num, index) => {
+      if(num %2 ===1 ){
+        return true;
+      }
+      else{
+        return false;
+      }
+    });
+    console.log(odds);
+
+    // short form it means one line
+    let newOdds = arr.filter((num, index) => {
+      return num %2 ===1;
+    });
+    console.log(newOdds);
+
+
+    //or chhota ho jayega isase
+    let nnewOdds = arr.filter(
+      (num, index) => num %2 ===1);
+    console.log(nnewOdds);
+  </script>
+</body>
+</html>

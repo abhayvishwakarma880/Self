@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>forEach</title>
+</head>
+<body>
+  <h1>forEach loop</h1>
+  <script>
+    let arr = [3,5,7,9];
+
+    //normal method to print length of array
+    for(let i = 0; i< arr.length; i++){
+      console.log(arr[i]);
+    }
+
+    //forEach method
+    arr.forEach(function(num){
+      console.log(num);
+    });
+
+    //forEach method function in one line
+    arr.forEach((num) => console.log(num));
+
+    //found index at any number
+    function search(arr, num){
+      for(let i = 0; i< arr.length; i++){
+      if (arr[i] === num){
+        console.log(`element found at : ${i}`);
+        return;
+      }
+    }
+    console.log(`Elemet is not found`);
+    }
+    search(arr, 7);
+  </script>
+</body>
+</html>

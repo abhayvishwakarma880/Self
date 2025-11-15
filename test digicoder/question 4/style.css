@@ -1,0 +1,54 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: tahoma;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  transition: all .2s linear;
+}
+:root{
+  --blue: #153b63;
+  --orange: #f7941b;
+  --green: #00b894;
+  --pink: #e03997;
+  --dark: #000;
+  --light: #fff;
+  --gray: #999;
+}
+body{
+  background-color: #eee;
+}
+.abhay{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 4%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.abhay .navbar a{
+  font-size: .8rem;
+  margin: 0 .6rem;
+  color: var(--blue);
+  font-weight: bolder;
+  text-transform: capitalize;
+}
+.abhay .navbar a p{
+  font-size: .2rem;
+}
+.abhay .navbar a:hover{
+  color: var(--orange);
+}
+.abhay .icons i{
+  font-size: .9rem;
+  margin: 0 1rem;
+  color: var(--blue);
+  font-weight: bolder;
+  text-transform: capitalize;
+}

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>log in</title>
+  <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+  <div class="container">
+    <form method="post" action="/login">
+      {% csrf_token %}
+      <h1 class="sing">Sing In</h1>
+      <label for="username" class="lable">Enter username</label><br>
+      <input type="text" name="username" class="user" placeholder="Enter username" required autofocus><br><br>
+      <label for="password" class="lable">Enter password</label><br>
+      <input type="password" name="password" class="user" placeholder="Enter password" required autofocus><br><br>
+      <button type="submit" class="btn">Sing In</button>
+      <button class="forget">Forget password</button><br>
+      <button class="registration">Registration here</button>
+  </form>
+  </div>
+</body>
+</html>

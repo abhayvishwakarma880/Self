@@ -1,0 +1,29 @@
+<!-- 4.	Create a while loop that exist after counting 5 prime numbers -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Exercise4</title>
+</head>
+<body>
+  <h1>4.	Create a while loop that exist after counting 5 prime numbers</h1>
+  <script>
+    function isPrime(num) {
+      for(let i = 2; i<num;i++){
+        if(num % i ===0 ){
+          return false;
+        }
+      }
+      return true;
+    }
+    let num = 2;
+    let i = 0;
+    while (i<5) {
+      if (isPrime(num)){
+        console.log(num);
+        i++;
+      }
+      num++;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+*{
+  font-family: tahoma;
+}
+body{
+  background-color: #f3f3f3;
+}

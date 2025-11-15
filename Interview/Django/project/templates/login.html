@@ -1,0 +1,71 @@
+<html>
+  <head>
+    <title>Login</title>
+    <style>
+      *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body{
+        background-color: #f3f3f3;
+      }
+      .main{
+        margin: 5rem auto;
+        width: 30%;
+        /* height: 65vh; */
+        border-radius: 10px;
+        padding: 20px;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.6);
+      }
+      .main h2{
+        text-align: center;
+      }
+      form{
+        padding: 20px;
+      }
+      form div{
+        padding: 7px;
+      }
+    </style>
+  </head>
+  <body>
+     {% if messages %}
+    <script>
+      document.addEventListener("DOMContentLoaded", function(){
+        {% for message in messages %}
+          Swal.fire({
+            toast: true,
+            position: 'top-end',
+            icon: '{% if message.tags == "success" %}success{% elif message.tags == "error" %}error{% else %}info{% endif %}',
+            title: '{{ message }}',
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true
+          });
+        {% endfor %}
+      });
+    </script>
+    {% endif %}
+    <div class="main">
+      <h2>Login</h2>
+      <form action="../logincode/" method="post">
+        {% csrf_token %}
+        <div>
+          <label>email</label>
+          <input type="email" name="email" placeholder="Email">
+        </div>
+        <div>
+        <div>
+          <label>Password</label>
+          <input type="password" name="password" placeholder="password">
+        </div>
+        <div>
+          <button>login</button>
+        </div>
+        <a href="/">signup</a>
+      </form>
+    </div>
+  </body>
+</html>

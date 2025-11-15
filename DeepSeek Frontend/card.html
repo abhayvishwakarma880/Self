@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Person Data Card</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .card-container {
+            width: 100%;
+            max-width: 450px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #ffffff, #f3f3f3);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: cardAppear 1s forwards;
+            opacity: 0;
+            transform: translateY(50px) rotateY(30deg);
+        }
+        
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateY(0);
+            }
+        }
+        
+        .card-header {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            margin: 0 auto 15px;
+            display: block;
+            position: relative;
+            z-index: 2;
+            animation: profileZoom 1s 0.5s forwards;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        @keyframes profileZoom {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .name {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .position {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-body {
+            padding: 30px;
+        }
+        
+        .info-group {
+            display: flex;
+            margin-bottom: 20px;
+            animation: fadeIn 0.8s forwards;
+            opacity: 0;
+        }
+        
+        .info-group:nth-child(1) { animation-delay: 0.6s; }
+        .info-group:nth-child(2) { animation-delay: 0.8s; }
+        .info-group:nth-child(3) { animation-delay: 1.0s; }
+        .info-group:nth-child(4) { animation-delay: 1.2s; }
+        .info-group:nth-child(5) { animation-delay: 1.4s; }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .info-content {
+            flex-grow: 1;
+        }
+        
+        .info-label {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 3px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        
+        .tech-tag {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .card-footer {
+            padding: 20px 30px;
+            background: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            border-top: 1px solid #eee;
+        }
+        
+        .action-btn {
+            background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(38, 117, 252, 0.4);
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(38, 117, 252, 0.6);
+        }
+        
+        .action-btn i {
+            margin-left: 8px;
+        }
+        
+        @media (max-width: 480px) {
+            .card-container {
+                max-width: 100%;
+            }
+            
+            .name {
+                font-size: 1.5rem;
+            }
+            
+            .card-body {
+                padding: 20px;
+            }
+            
+            .info-group {
+                flex-direction: column;
+                text-align: center;
+                margin-bottom: 25px;
+            }
+            
+            .icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+                align-self: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <div class="card-header">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" alt="Profile" class="profile-img">
+                <h2 class="name">Alex Johnson</h2>
+                <p class="position">Senior Developer</p>
+            </div>
+            
+            <div class="card-body">
+                <div class="info-group">
+                    <div class="icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">ID</div>
+                        <div class="info-value">DEV-1024</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">City</div>
+                        <div class="info-value">San Francisco</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Department</div>
+                        <div class="info-value">Engineering</div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Technology</div>
+                        <div class="tech-tags">
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-group">
+                    <div class="icon">
+                        <i class="fas fa-venus-mars"></i>
+                    </div>
+                    <div class="info-content">
+                        <div class="info-label">Gender</div>
+                        <div class="info-value">Male</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <button class="action-btn">View Full Profile <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simple animation on button click
+            const actionBtn = document.querySelector('.action-btn');
+            
+            actionBtn.addEventListener('click', function() {
+                actionBtn.innerHTML = 'Processing... <i class="fas fa-spinner fa-spin"></i>';
+                
+                setTimeout(() => {
+                    actionBtn.innerHTML = 'Profile Accessed! <i class="fas fa-check"></i>';
+                    actionBtn.style.background = 'linear-gradient(90deg, #00b09b 0%, #96c93d 100%)';
+                }, 1500);
+                
+                setTimeout(() => {
+                    actionBtn.innerHTML = 'View Full Profile <i class="fas fa-arrow-right"></i>';
+                    actionBtn.style.background = 'linear-gradient(90deg, #6a11cb 0%, #2575fc 100%)';
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>JSON</title>
+</head>
+<body>
+  <script>
+    let product  ={
+      name: 'T-Shit',
+      price: '789',
+      rating: {
+        starts : 4.5,
+        noOfReviewss: 453,
+      },
+    };
+    console.log(typeof product);
+    console.log(product);
+    let str = JSON.stringify(product);
+    console.log(typeof str);
+    console.log(str);
+    
+    let newProduct = JSON.parse(str);
+    console.log(typeof newProduct);
+    console.log(newProduct);
+  </script>
+</body>
+</html>

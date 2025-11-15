@@ -1,0 +1,47 @@
+*{
+  margin: 0px;
+  padding: 0px;
+}
+
+.box{
+  margin-top: 30px;
+  height: 500px;
+  width: 380px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 2px 3px 3px gray;
+  background: pink;
+}
+#display{
+  height: 50px;
+  width: 90%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 2px 3px 3px gray;
+  font-size: 40px;
+}
+.button{
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.mybtn{
+  height: 70px;
+  width: 70px;
+  margin: 6px;
+  border: none;
+  background-color: white;
+  box-shadow: 1px 1px 1px gray;
+  font-weight: bolder;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+.mybtn:hover{
+  box-shadow: 1px 1px 1px rgb(157, 80, 80);
+  background-color: palegreen;
+  color: red;
+  
+}

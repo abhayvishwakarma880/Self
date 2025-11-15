@@ -1,0 +1,67 @@
+body{
+  display: flex;
+  justify-content: center;
+  margin-top: 5rem;
+  align-items: center;
+  font-family: tahoma;
+}
+.container{
+  width: 20rem;
+  height: 20rem;
+  background: white;
+  border-radius: .5rem;
+}
+.container:hover{
+  background: pink;
+  transition: 0.2;
+}
+.sing{
+  font-weight: bold;
+  text-align: center;
+  color: yellow;
+}
+.lable{
+  padding-left: .5rem;
+  margin-left: 8%;
+  color: gray;
+  font-size: .7rem;
+}
+.user{
+  width: 80%;
+  margin-left: 10%;
+  height: 1.5rem;
+  background-color: white;
+  border: none;
+}
+.btn{
+  height: 2.5rem;
+  width: 5rem;
+  margin-left: 10%;
+  border: none;
+  border-radius: .3rem;
+}
+.btn:hover{
+  background-color: palegreen;
+  cursor: pointer;
+}
+.forget{
+  height: 2.5rem;
+  margin-left: 21%;
+  border: none;
+  border-radius: .3rem;
+}
+.forget:hover{
+  background-color: palegreen;
+  cursor: pointer;
+}
+.registration{
+  height: 2.5rem;
+  margin-left: 29%;
+  margin-top: .6rem;
+  border: none;
+  border-radius: .3rem;
+}
+.registration:hover{
+  background-color: palegreen;
+  cursor: pointer;
+}

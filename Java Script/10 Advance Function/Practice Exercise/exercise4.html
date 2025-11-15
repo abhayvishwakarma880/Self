@@ -1,0 +1,40 @@
+<!-- 4.	In the above exercise add the behaviour using an event listener of click. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Exercise4</title>
+  <style>
+    .subscribe{
+      font-size: 15px;
+      height: 30px;
+      width: 80px;
+      background-color: rgb(255, 0, 0);
+      border: none;
+      color: white;
+      border-radius: 7px;
+    }
+    .js-size-double{
+      font-size: 30px;
+      height: 60px;
+      width: 160px;
+    }
+  </style>
+</head>
+<body>
+  <h1>4.	In the above exercise add the behaviour using an event listener of click.</h1>
+  <button class="subscribe">Subscribe</button>
+
+  <script>
+    let buttonElement = document.querySelector('.subscribe');
+    buttonElement.addEventListener('click', event =>{
+      setTimeout(doubleTheSize, 2000);
+    })
+    
+    function doubleTheSize(){
+      let buttonElement = document.querySelector('.subscribe');
+      buttonElement.classList.add('js-size-double');
+    }
+
+  </script>
+</body>
+</html>

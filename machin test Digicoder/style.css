@@ -1,0 +1,108 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  transition: all .2s linear;
+  font-family: tahoma;
+}
+:root{
+  --orange: #ff7800;
+  --black: #160f61;
+  --light-color: #666;
+}
+html{
+  font-size: 62.5%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+body{
+  background: #eee;
+}
+header{
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: aqua;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 9%;
+  background: #fff;
+}
+.header a{
+  color: var(--black);
+}
+.header .navbar a{
+  font-size: 1.7rem;
+  margin: 0 1rem;
+  color: var(--black);
+  font-weight: bolder;
+  text-transform: capitalize;
+}
+.header .navbar a:hover{
+  color: var(--orange);
+}
+.header .icon{
+  color: var(--orange);
+}
+.header .icon div{
+  height: 4.5rem;
+  width: 4.5rem;
+  line-height: 4.5rem;
+  border-radius: .5rem  ;
+  background: #eee;
+  font-size: 2rem;
+  padding-left: 1.3rem;
+  margin-right: .3rem;
+  color: var(--black);
+  font-weight: bolder;
+  cursor: pointer;
+}
+.header .icon div:hover{
+  color: #fff;
+  background-color: var(--orange);
+}
+#menu-btn{
+  display: none;
+}
+.header .login-form{
+  position: absolute;
+  top: 110%;
+  right: -110%;
+}
+
+
+@media (max-width: 768px){
+  #menu-btn{
+    display: inline-block;
+  }
+  .header .navbar{
+    position: absolute;
+    top: 110%; right: -110%;
+    width: 30rem;
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+    background: #fff;
+  }
+
+  .header .navbar.active{
+    right: 2rem;
+    transition: .4s linear;
+  }
+  .header .navbar.active{
+    right: 2rem;
+    transition: .4s linear;
+  }
+
+  .header .navbar a{
+    font-size: 2rem;
+    margin: 2rem 2.5rem;
+    display: block;
+  }
+}

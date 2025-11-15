@@ -1,0 +1,32 @@
+<!-- 5.	Modify the above loop to finish using break -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Exercise5</title>
+</head>
+<body>
+  <h1>5.	Modify the above loop to finish using break</h1>
+  <script>
+    function isPrime(num) {
+      for(let i = 2; i<num;i++){
+        if(num % i ===0 ){
+          return false;
+        }
+      }
+      return true;
+    }
+    let num = 2;
+    let i = 0;
+    while (i<5) {
+      if (isPrime(num)){
+        console.log(num);
+        i++;
+        if(i>=5) {
+          break;
+        }
+      }
+      num++;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Object</title>
+  </head>
+
+  <body>
+    <h1>abhay</h1>
+
+    <script>
+      // let product = {
+      //   company: "Mango",
+      //   price: 861,
+      //   item_name: 'T-shirt',
+      // };
+
+      // Dot Notaion
+      // console.log(product);
+      // console.log(product.company);
+      // console.log(product.price);
+      // console.log(product.item_name);
+      // product.company = 'banana';
+      // console.log(product);
+
+      //Bracket Notaion
+
+      let product = {
+        company: "Mango",
+        price: 861,
+        'item-name': 'T-shirt', //actualy dadh is not use into key then I use Bracket Notaion
+      };
+      console.log(product['item-name']);
+      // console.log(product.price);
+      // console.log(product.item_name);
+
+      delete product.company; // delete is keyword
+      console.log(product)
+
+    </script>
+  </body>
+</html>
